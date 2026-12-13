@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { employeeApi } from "../services/api.js";
 
 const empty = { fullName: "", email: "", department: "", position: "", basicSalary: "", hireDate: "" };
@@ -10,7 +11,9 @@ const fields = [
 
 export default function Employees() {
   const [rows, setRows] = useState([]);
-  const [search, setSearch] = useState("");
+  const [params, setParams] = useSearchParams();
+  const search = params.get("search") ?? "";
+  const setSearch = (v) => setParams(v ? { search: v } : {}, { replace: true });
   const [form, setForm] = useState(empty);
   const [id, setId] = useState(null);
   const [error, setError] = useState("");

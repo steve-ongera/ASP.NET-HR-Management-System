@@ -143,3 +143,4 @@ C:\Users\ADMIN\Desktop\Projects\hr-system\backend\HrApi\obj\Debug\net11.0\refint
 C:\Users\ADMIN\Desktop\Projects\hr-system\backend\HrApi\obj\Debug\net11.0\HrApi.pdb
 C:\Users\ADMIN\Desktop\Projects\hr-system\backend\HrApi\obj\Debug\net11.0\HrApi.genruntimeconfig.cache
 C:\Users\ADMIN\Desktop\Projects\hr-system\backend\HrApi\obj\Debug\net11.0\ref\HrApi.dll
+C:\Users\ADMIN\Desktop\Projects\hr-system\backend\HrApi\obj\Debug\net11.0\HrApi.sourcelink.json

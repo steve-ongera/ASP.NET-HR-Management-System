@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HrApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f903afddc440ba696df898bfab512d752d16c88")]
 [assembly: System.Reflection.AssemblyProductAttribute("HrApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HrApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
