@@ -587,3 +587,50 @@ td.actions .btn {
     transition: none !important;
   }
 }
+/* 14. Modals */
+.modal {
+  margin: auto;
+  width: min(560px, calc(100vw - 24px));
+  max-height: 90vh;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.modal::backdrop {
+  background: rgb(10 30 40 / 0.5);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head h2 {
+  margin: 0;
+}
+.modal-body {
+  padding: 1rem;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+}
+.details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.details dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.toolbar .push {
+  margin-left: auto;
+}
+.card > .btn {
+  margin-bottom: 0.75rem;
+}

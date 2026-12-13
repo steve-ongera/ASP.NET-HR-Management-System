@@ -1,72 +1,92 @@
 import { useEffect, useState } from "react";
+import Modal, { Details } from "../components/modal.jsx";
 import { attendanceApi, employeeApi } from "../services/api.js";
 
 const toApiTime = (t) => (t ? t.slice(0, 5) + ":00" : null);
-
-function Row({ employee, record, date }) {
-  const [status, setStatus] = useState(record?.status ?? "Present");
-  const [checkIn, setIn] = useState(record?.checkIn?.slice(0, 5) ?? "");
-  const [checkOut, setOut] = useState(record?.checkOut?.slice(0, 5) ?? "");
-  const [message, setMessage] = useState(record ? "Saved" : "Not marked");
-
-  async function save() {
-    try {
-      await attendanceApi.mark({
-        employeeId: employee.id, date, status,
-        checkIn: toApiTime(checkIn), checkOut: toApiTime(checkOut),
-      });
-      setMessage("Saved");
-    } catch (e) { setMessage(e.message); }
-  }
-
-  return (
-    <tr>
-      <td>{employee.fullName}</td>
-      <td>
-        <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option>Present</option><option>Late</option><option>Absent</option>
-        </select>
-      </td>
-      <td><input aria-label="Check in" type="time" value={checkIn} onChange={(e) => setIn(e.target.value)} /></td>
-      <td><input aria-label="Check out" type="time" value={checkOut} onChange={(e) => setOut(e.target.value)} /></td>
-      <td><button className="btn" onClick={save}>Save</button></td>
-      <td>{message}</td>
-    </tr>
-  );
-}
+const short = (t) => t?.slice(0, 5) ?? "";
 
 export default function Attendance() {
   const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"));
-  const [data, setData] = useState(null);
+  const [employees, setEmployees] = useState([]);
+  const [records, setRecords] = useState([]);
+  const [modal, setModal] = useState(null); // { mode, employee, record }
+  const [form, setForm] = useState({});
   const [error, setError] = useState("");
 
+  const fail = (e) => setError(e.message);
+  useEffect(() => { employeeApi.list().then(setEmployees).catch(fail); }, []);
   useEffect(() => {
-    let current = true; // ignore replies for a date we have moved away from
-    setData(null);
-    setError("");
-    Promise.all([employeeApi.list(), attendanceApi.byDate(date)])
-      .then(([employees, records]) => current && setData({ employees, records }))
-      .catch((e) => current && setError(e.message));
+    let current = true;
+    setRecords([]);
+    attendanceApi.byDate(date).then((r) => current && setRecords(r)).catch(fail);
     return () => { current = false; };
   }, [date]);
 
+  function show(mode, employee, record) {
+    setError("");
+    setForm({ status: record?.status ?? "Present", checkIn: short(record?.checkIn), checkOut: short(record?.checkOut) });
+    setModal({ mode, employee, record });
+  }
+  const bind = (name) => ({ value: form[name], onChange: (e) => setForm({ ...form, [name]: e.target.value }) });
+  const close = () => { setError(""); setModal(null); };
+
+  async function save(e) {
+    e.preventDefault();
+    try {
+      await attendanceApi.mark({
+        employeeId: modal.employee.id, date, status: form.status,
+        checkIn: toApiTime(form.checkIn), checkOut: toApiTime(form.checkOut),
+      });
+      setRecords(await attendanceApi.byDate(date));
+      close();
+    } catch (err) { fail(err); }
+  }
+
   return (
     <div className="card">
-      <label className="toolbar">Date
-        <input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
-      </label>
-      <p className="error">{error}</p>
+      <div className="toolbar">
+        <input aria-label="Date" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
+      </div>
+      {!modal && <p className="error">{error}</p>}
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Employee</th><th>Status</th><th>In</th><th>Out</th><th></th><th></th></tr></thead>
+          <thead><tr><th>Employee</th><th>Status</th><th>In</th><th>Out</th><th>Actions</th></tr></thead>
           <tbody>
-            {data?.employees.map((emp) => (
-              <Row key={`${date}-${emp.id}`} employee={emp} date={date}
-                record={data.records.find((r) => r.employeeId === emp.id)} />
-            ))}
+            {employees.map((emp) => {
+              const rec = records.find((r) => r.employeeId === emp.id);
+              return (
+                <tr key={emp.id}>
+                  <td>{emp.fullName}</td><td>{rec?.status ?? "Not marked"}</td>
+                  <td>{short(rec?.checkIn)}</td><td>{short(rec?.checkOut)}</td>
+                  <td className="actions">
+                    <button className="btn ghost" onClick={() => show("view", emp, rec)}>View</button>
+                    <button className="btn ghost" onClick={() => show("edit", emp, rec)}>{rec ? "Edit" : "Mark"}</button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
+
+      {modal && (
+        <Modal title={`${modal.employee.fullName}, ${date}`} onClose={close}>
+          {modal.mode === "view" ? (
+            <Details items={[["Department", modal.employee.department], ["Status", modal.record?.status ?? "Not marked"],
+              ["Check in", short(modal.record?.checkIn)], ["Check out", short(modal.record?.checkOut)]]} />
+          ) : (
+            <form onSubmit={save}>
+              <div className="form-grid">
+                <label>Status<select {...bind("status")}><option>Present</option><option>Late</option><option>Absent</option></select></label>
+                <label>Check in<input type="time" {...bind("checkIn")} /></label>
+                <label>Check out<input type="time" {...bind("checkOut")} /></label>
+              </div>
+              <p className="error">{error}</p>
+              <button className="btn">Save attendance</button>
+            </form>
+          )}
+        </Modal>
+      )}
     </div>
   );
 }
