@@ -7,7 +7,7 @@ const colors = ["#0f4c5c", "#e3a21a", "#b3261e"];
 const Report = ({ title, rows, children }) => (
   <div className="card">
     <h2>{title}</h2>
-    {rows.length ? <ResponsiveContainer width="100%" height={260}>{children}</ResponsiveContainer>
+    {rows.length ? <ResponsiveContainer width="100%" height={210}>{children}</ResponsiveContainer>
       : <p>No data for this year.</p>}
   </div>
 );

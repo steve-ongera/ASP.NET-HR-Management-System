@@ -5,7 +5,7 @@ import { dashboardApi } from "../services/api.js";
 const Chart = ({ title, children }) => (
   <div className="card">
     <h2>{title}</h2>
-    <ResponsiveContainer width="100%" height={260}>{children}</ResponsiveContainer>
+    <ResponsiveContainer width="100%" height={210}>{children}</ResponsiveContainer>
   </div>
 );
 
