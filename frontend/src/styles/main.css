@@ -634,3 +634,8 @@ td.actions .btn {
 .card > .btn {
   margin-bottom: 0.75rem;
 }
+.modal-head {
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
