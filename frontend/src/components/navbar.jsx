@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { groups } from "./sidebar.jsx";
-import { employeeApi, leaveApi } from "../services/api.js";
+import { employeeApi, getUser, leaveApi, logout } from "../services/api.js";
 
 // Quote each cell and stop spreadsheet apps reading text as a formula
 const cell = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replaceAll('"', '""')}"`;
@@ -20,6 +20,45 @@ async function exportEmployees() {
   } catch (e) {
     window.alert(e.message);
   }
+}
+
+function UserMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const user = getUser();
+
+  // Close on a click outside the menu or on Esc
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e) => !ref.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="user-menu" ref={ref}>
+      <button className="user-trigger" onClick={() => setOpen(!open)} aria-expanded={open}
+        aria-label={`Account menu for ${user.fullName}`}>
+        <span className="avatar">{user.fullName[0]}</span>
+        <span className="user-text"><strong>{user.fullName}</strong><small>{user.role}</small></span>
+        <i className={`bi ${open ? "bi-chevron-up" : "bi-chevron-down"}`} />
+      </button>
+      {open && (
+        <div className="dropdown">
+          <div className="dropdown-head">
+            <strong>{user.fullName}</strong>
+            <small>Signed in as {user.role}</small>
+          </div>
+          <button onClick={logout}><i className="bi bi-box-arrow-right" /> Log out</button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function Navbar({ onMenu }) {
@@ -71,6 +110,7 @@ export default function Navbar({ onMenu }) {
       <button className="btn" onClick={exportEmployees}>
         <i className="bi bi-download" /> <span className="export-text">Export employees</span>
       </button>
+      <UserMenu />
     </header>
   );
 }

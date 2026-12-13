@@ -1,23 +1,23 @@
-/* 1. Design tokens */
+/* 1. Design tokens (palette taken from the Cloud 360 logo) */
 :root {
-  --ink: #17252f;
-  --muted: #5d6b76;
-  --subtle: #8694a0;
-  --bg: #f4f7f8;
+  --ink: #141c2e;
+  --muted: #5a6478;
+  --subtle: #8892a6;
+  --bg: #f5f7fb;
   --surface: #fff;
-  --line: #e1e7eb;
-  --brand: #0f4c5c;
-  --brand-dark: #0a3844;
-  --brand-soft: #e4f0f2;
-  --accent: #e3a21a;
+  --line: #e2e6ef;
+  --brand: #0b2370;
+  --brand-dark: #071a55;
+  --brand-soft: #e7ecf9;
+  --accent: #3aa51f;
   --danger: #b3261e;
   --danger-soft: #fbe3e1;
   --ok: #1d7a4f;
   --ok-soft: #dcf1e6;
   --radius-sm: 4px;
   --radius: 6px;
-  --shadow: 0 1px 2px rgb(15 40 55/0.05);
-  --shadow-lg: 0 13px 32px rgb(15 40 55/0.18);
+  --shadow: 0 1px 2px rgb(15 25 60/0.05);
+  --shadow-lg: 0 13px 32px rgb(15 25 60/0.14);
   --sidebar: 202px;
   --topbar: 54px;
 }
@@ -152,7 +152,7 @@ h2 {
 }
 .sidebar nav a.active {
   background: var(--brand-soft);
-  border-color: #bcd8de;
+  border-color: #c3cdee;
   color: var(--brand);
 }
 .user-card {
@@ -366,7 +366,7 @@ th {
   font-weight: 700;
 }
 tbody tr:hover {
-  background: #f8fafb;
+  background: #f8f9fd;
 }
 td .actions {
   flex-wrap: nowrap;
@@ -405,7 +405,7 @@ select {
 }
 input:hover,
 select:hover {
-  border-color: #c3ced5;
+  border-color: #c5ccdb;
 }
 input:focus,
 select:focus {
@@ -505,25 +505,92 @@ td.actions .btn {
 .error:empty {
   display: none;
 }
-/* 11. Login */
+/* 11. Login (white background, larger card, logo) */
 .login {
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: 1rem;
-  background: linear-gradient(150deg, var(--brand), var(--brand-dark));
+  padding: 1.5rem;
+  background: #fff;
 }
 .login form {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   width: 100%;
-  max-width: 304px;
-  padding: 2rem;
+  max-width: 440px;
+  padding: 2rem 2.5rem 2.25rem;
+  background: #fff;
   box-shadow: var(--shadow-lg);
 }
+.login-logo {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: -1.25rem 0 -1rem;
+  user-select: none;
+}
 .login h1 {
-  color: var(--brand);
+  font-size: 1.5rem;
+  color: var(--ink);
   text-align: center;
+}
+.login .field {
+  position: relative;
+}
+.login .field i {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  transform: translateY(-50%);
+  color: var(--subtle);
+  font-size: 1.1rem;
+  line-height: 1;
+  pointer-events: none;
+  transition: color 0.15s;
+}
+.login .field:focus-within i {
+  color: var(--brand);
+}
+.login input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem 0.65rem 2.75rem;
+  font-size: 1rem;
+}
+.login .field input[name="password"] {
+  padding-right: 2.9rem;
+}
+.login .field .eye {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--subtle);
+  cursor: pointer;
+}
+.login .field .eye i {
+  position: static;
+  transform: none;
+  pointer-events: none;
+  color: inherit;
+}
+.login .field .eye:hover {
+  color: var(--brand);
+  background: var(--bg);
+}
+.login .btn {
+  min-height: 46px;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
 }
 /* 12. Responsive */
 @media (max-width: 1100px) {
@@ -564,7 +631,7 @@ td.actions .btn {
     position: fixed;
     inset: 0;
     z-index: 15;
-    background: rgb(10 30 40/0.45);
+    background: rgb(10 20 50/0.45);
   }
   .menu {
     display: grid;
@@ -579,6 +646,11 @@ td.actions .btn {
   }
   .card {
     padding: 1rem;
+  }
+  .login form {
+    padding: 1.5rem 1.25rem 1.75rem;
+    box-shadow: none;
+    border-color: transparent;
   }
 }
 /* 13. Motion preference */
@@ -599,7 +671,7 @@ td.actions .btn {
   box-shadow: var(--shadow-lg);
 }
 .modal::backdrop {
-  background: rgb(10 30 40 / 0.5);
+  background: rgb(10 20 50 / 0.5);
 }
 .modal-head {
   display: flex;
@@ -638,4 +710,67 @@ td.actions .btn {
   cursor: move;
   user-select: none;
   touch-action: none;
+}
+/* 15. User menu */
+.user-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+.user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.5rem 0.2rem 0.2rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.user-trigger:hover {
+  background: var(--bg);
+}
+.user-text {
+  display: grid;
+  text-align: left;
+  line-height: 1.25;
+}
+.user-text small,
+.dropdown small {
+  color: var(--muted);
+}
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.dropdown-head {
+  display: grid;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.dropdown button {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: var(--danger);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.dropdown button:hover {
+  background: var(--danger-soft);
+}
+@media (max-width: 900px) {
+  .user-text {
+    display: none;
+  }
 }
